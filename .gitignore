@@ -1,0 +1,23 @@
+# PlatformIO 构建产物
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# 编译输出
+*.bin
+*.elf
+*.map
+*.hex
+*.a
+*.o
+*.d
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# 串口/其他本地配置
+.serialmonitor/
