@@ -52,6 +52,8 @@ pio device monitor          # 115200
 │   ├── guide.md                   ← 完整指南：屏识别 / 供电 / 接线 / 编译 / 排障
 │   ├── build.md                   ← 换台电脑从零编译
 │   ├── clock.md                   ← 马里奥时钟的实现说明
+│   ├── cascade.md                 ← 4 块级联：接线、电源分配、验收顺序
+│   ├── cascade-4panel.png         ← 4 块级联接线图
 │   ├── hub75-pin-map.png          ← 16P ↔ GPIO 速查图
 │   ├── wiring-diagram.png         ← 接线总图
 │   ├── hub75-out-connector.jpg    ← 实物：面板 HUB75 口
@@ -101,6 +103,8 @@ pio device monitor          # 115200
 | 8+ | — | — | <32 Hz | 建议改用成品 LED 控制卡 |
 
 内存不是瓶颈（每块约 18–20 KB，双缓冲），**刷新率才是**。
+
+4 块的具体接线、电源分配和到货验收顺序：见 [docs/cascade.md](docs/cascade.md)。
 
 > ⚠️ `20MHz` 指的是 **HUB75 并行像素时钟（CLK 线）**，不是 QSPI 那种串行时钟，不能拿 80MHz QSPI 的经验类比。
 > 库的 `clk_speed` 枚举上限就是 `HZ_20M`，再高要改库；而且面板入口的 74HC245 和 2.54 排线在 20MHz 以上容易出错。
