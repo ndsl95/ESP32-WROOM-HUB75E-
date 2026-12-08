@@ -61,7 +61,8 @@ pio device monitor          # 115200
 │   ├── esp32-devkit-v1-board.jpg  ← 实物：ESP32 板
 │   └── preview/                   ← 画面设计稿（64×64 原始像素 + 10 倍放大）
 └── firmware/
-    ├── mario_clock/               ← 马里奥数字时钟（当前主力）
+    ├── mario_clock/               ← 马里奥时钟：时/分 两牌版
+    ├── mario_clock_sec/           ← 马里奥时钟 v2：时/分/秒 + 蘑菇怪顶秒表 + 星星
     ├── p3_64x64_test/             ← 点亮自检：五色 + 四角 + 跑圈 + FPS
     ├── full_white_test/           ← 全白满亮，测电流
     ├── brightness_sweep/          ← 亮度分档循环，测「亮度 ↔ 电流」曲线
@@ -72,7 +73,8 @@ pio device monitor          # 115200
 
 | 目录 | 用途 | 串口命令 |
 | --- | --- | --- |
-| `mario_clock` | 马里奥风格数字时钟（假时间） | `m` / `h` / `r` |
+| `mario_clock` | 马里奥时钟：时/分 两牌版（假时间） | `m` / `h` / `r` |
+| `mario_clock_sec` | 马里奥时钟 v2：加秒、每秒蘑菇怪顶牌 + 星星 | `s` / `m` / `h` / `r` |
 | `p3_64x64_test` | 点亮自检：五色、四角定位块、沿边框跑动光点、FPS | — |
 | `full_white_test` | 全白 + 满亮度，配合电流表测功耗 | — |
 | `brightness_sweep` | 全白，每 6 秒换一档亮度（255→60），测电流曲线 | — |
@@ -127,3 +129,4 @@ MIT，见 [LICENSE](LICENSE)。用到的第三方库：
 
 - [ESP32-HUB75-MatrixPanel-DMA](https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA)（MIT）
 - [Adafruit GFX Library](https://github.com/adafruit/Adafruit-GFX-Library)（BSD）
+
